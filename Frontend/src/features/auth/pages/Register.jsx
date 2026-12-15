@@ -8,13 +8,19 @@ const Register = () => {
     const [ username, setUsername ] = useState("")
     const [ email, setEmail ] = useState("")
     const [ password, setPassword ] = useState("")
+    const [ error, setError ] = useState("") // 👈 1. Added here
 
     const {loading,handleRegister} = useAuth()
     
     const handleSubmit = async (e) => {
         e.preventDefault()
-        await handleRegister({username,email,password})
-        navigate("/")
+        setError("")
+        const res = await handleRegister({ username, email, password }) // 👈 2. Updated here
+        if (res.success) {
+            navigate("/")
+        } else {
+            setError(res.message)
+        }
     }
 
     if(loading){
@@ -47,6 +53,7 @@ const Register = () => {
                             type="password" id="password" name='password' placeholder='Enter password' />
                     </div>
 
+                    {error && <p style={{ color: "#ff4d4d", fontSize: "0.875rem" }}>{error}</p>} {/* 👈 3. Added here */}
                     <button className='button primary-button' >Register</button>
 
                 </form>
